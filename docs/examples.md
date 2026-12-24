@@ -2,7 +2,11 @@
 
 ## Basic CDN
 
+Simple download from RoF link that can distribute content.
+
 <img width="1181" height="1728" alt="image" src="https://github.com/user-attachments/assets/06cc8469-aae7-4267-b8e9-414de61d4fd2" />
+
+### Retrieval (options)
 
 ```powershell
 $page = Invoke-WebRequest http://10.1.1.10/gz8ga/kakaha
@@ -25,6 +29,20 @@ href = re.search(r'href="([^"]*\?dl=[^"]+)"', html).group(1)
 resp = urlopen(urljoin(BASE, href), timeout=10)
 data = resp.read()
 ```
+
+## Gated VM-deny download deployed via API
+
+Verify host is not a VM prior to downloading precious materials onto it.
+
+1. Inside of security tab, generate an API token (something like this: `rofk_a_123444…`)
+2. Update the info inside of the sample bash located in `docs/templates/deploy_link_via_api.sh`
+3. `cd` into templates
+4. Ensure that the `.sh` file is in the same dir as `gate_config_vm_autodeny.json`
+5. Deploy it `chmod +x ./deploy_link_via_api.sh; ./deploy_link_via_api.sh`
+6. To download from the gate you can use the template `agent_gate_verificator.py` located in the `docs/templates` folder
+7. Updated the variables inside of the `.py` and run it on the desired agent.
+
+---
 
 # Example rules and rulesets
 
