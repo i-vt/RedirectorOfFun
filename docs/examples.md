@@ -1,3 +1,31 @@
+# Example usage
+
+## Basic CDN
+
+<img width="1181" height="1728" alt="image" src="https://github.com/user-attachments/assets/06cc8469-aae7-4267-b8e9-414de61d4fd2" />
+
+```powershell
+$page = Invoke-WebRequest http://10.1.1.10/gz8ga/kakaha
+$href = ($page.Links | Where-Object { $_.innerHTML -like "*directly*" }).href
+Invoke-WebRequest "http://10.1.1.10$href" -OutFile "file.log"
+```
+
+```python
+import re
+from urllib.parse import urljoin
+from urllib.request import urlopen
+
+BASE = "http://10.1.1.10/gz8ga/kakaha"
+
+# Step 1: interstitial page -> extract signed ?dl= link
+html = urlopen(BASE, timeout=10).read().decode("utf-8", "replace")
+href = re.search(r'href="([^"]*\?dl=[^"]+)"', html).group(1)
+
+# Step 2: fetch the real bytes — stays in memory as a bytes object
+resp = urlopen(urljoin(BASE, href), timeout=10)
+data = resp.read()
+```
+
 # Example rules and rulesets
 
 **This page shows ready-made blocking chains and how to import them.**
