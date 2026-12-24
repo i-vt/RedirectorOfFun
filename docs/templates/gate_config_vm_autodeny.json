@@ -1,0 +1,31 @@
+{
+  "path": "/gz8ga/kakaha1",
+  "kind": "file",
+  "label": "agent check-in gated download",
+  "gate_type": "submission",
+  "cipher": "base64",
+  "cipher_key": "",
+  "cipher_iv": "",
+  "expected_fields": ["hostname", "user", "sysinfo", "screenshot"],
+  "requires_approval": true,
+  "manual_admission": false,
+  "placeholder": "loading",
+  "on_deny": "not_found",
+  "post_download_redirect": true,
+  "auto_rules": [
+    {
+      "action": "deny",
+      "when": {
+        "fields_match": {"sysinfo": ".+"},
+        "forbid": ["vmware|vbox|virtualbox", "sandbox|cuckoo", "wireshark|procmon|process monitor"]
+      }
+    },
+    {
+      "action": "approve",
+      "when": {
+        "fields_match": {"hostname": ".+", "user": ".+", "sysinfo": ".+"},
+        "require_images": true
+      }
+    }
+  ]
+}
